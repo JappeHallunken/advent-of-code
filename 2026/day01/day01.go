@@ -19,13 +19,18 @@ func Run(day int) error {
 		return err
 	}
 
-	result1, err := part1(input)
+	numbers, err := helpers.ConvertStringSliceToIntSlice(input)
+	if err != nil {
+		return err
+	}
+
+	result1, err := part1(numbers)
 	if err != nil {
 		return err
 	}
 	fmt.Println("Part 1 result:", result1)
 
-	result2, err := part2(input)
+	result2, err := part2(numbers)
 	if err != nil {
 		return err
 	}
@@ -34,21 +39,18 @@ func Run(day int) error {
 	return nil
 }
 
-func part1(input []string) (int, error) {
-	numbers, err := helpers.ConvertStringSliceToIntSlice(input)
-	if err != nil {
-		return 0, err
-	}
-
+func part1(input []int) (int, error) {
 	counts := make(map[int]int)
-
-	for _, element := range numbers {
+	for _, element := range input {
 		counts[element]++
 	}
 
-	top := topAndBottomThree(counts, false)
-	result := 1
+	top, err := topAndBottomThree(counts, false)
+	if err != nil {
+		return -1, err
+	}
 
+	result := 1
 	for i := range top {
 		result *= top[i].ID
 	}
@@ -56,32 +58,31 @@ func part1(input []string) (int, error) {
 	return result, nil
 }
 
-func part2(input []string) (int, error) {
-	numbers, err := helpers.ConvertStringSliceToIntSlice(input)
-	if err != nil {
-		return 0, err
-	}
-
+func part2(input []int) (int, error) {
 	counts := make(map[int]int)
 
-	for _, element := range numbers {
+	for _, element := range input {
 		counts[element]++
 	}
 
-	least := topAndBottomThree(counts, true)
+	least, err := topAndBottomThree(counts, true)
+	if err != nil {
+		return -1, err
+	}
 
 	result := 1
 	for i := range least {
 		result *= least[i].ID
 	}
-	// fmt.Println("Result of part 1:", result)
-
 	return result, nil
-
 }
 
 // topAndBottomThree returns the top three or bottom (controled by the given bool) three entries from the given slice of numbers.
-func topAndBottomThree(numbers map[int]int, bottom bool) (top []Entry) {
+func topAndBottomThree(numbers map[int]int, bottom bool) (top []Entry, err error) {
+	if len(numbers) < 3 {
+		return nil, fmt.Errorf("not enough numbers to find top or bottom three")
+	}
+
 	for ID, count := range numbers {
 		entry := Entry{ID, count}
 
@@ -107,5 +108,8 @@ func topAndBottomThree(numbers map[int]int, bottom bool) (top []Entry) {
 			}
 		}
 	}
-	return top
+	if len(top) < 3 {
+		return nil, fmt.Errorf("not enough numbers to find top or bottom three")
+	}
+	return top, nil
 }

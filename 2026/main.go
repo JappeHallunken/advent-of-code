@@ -8,7 +8,7 @@ import (
 	"advent-of-code-2026/day01"
 )
 
-var days = map[int]func() error{
+var days = map[int]func(int) error{
 	1: day01.Run,
 }
 
@@ -30,7 +30,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	if err := run(); err != nil {
+	if err := run(n); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

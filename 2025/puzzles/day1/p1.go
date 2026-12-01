@@ -1,7 +1,7 @@
 package day1
 
 import (
-	"advent-of-code-2025/helpers"
+	"github.com/JappeHallunken/advent-of-code/2025/helpers"
 	"fmt"
 )
 

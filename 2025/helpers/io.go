@@ -22,6 +22,10 @@ func ReadFileToString(path string) ([]string, error) {
 
 	for fileScanner.Scan() {
 		s = append(s, fileScanner.Text())
+		if fileScanner.Err() != nil {
+			fmt.Println(fileScanner.Err())
+			return nil, fileScanner.Err()
+		}
 	}
 	return s, nil
 }

@@ -1,7 +1,7 @@
 package day4_test
 
 import (
-	"advent-of-code-2025/puzzles/day4"
+	"github.com/JappeHallunken/advent-of-code/2025/puzzles/day4"
 	"testing"
 )
 

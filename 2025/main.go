@@ -1,6 +1,6 @@
 package main
 
-import  "advent-of-code-2025/puzzles"
+import  "github.com/JappeHallunken/advent-of-code/2025/puzzles"
 
 
 func main() {

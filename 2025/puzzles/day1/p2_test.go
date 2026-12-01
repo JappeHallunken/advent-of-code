@@ -1,7 +1,7 @@
 package day1_test
 
 import (
-	"advent-of-code-2025/puzzles/day1"
+	"github.com/JappeHallunken/advent-of-code/2025/puzzles/day1"
 	"path/filepath"
 	"runtime"
 	"testing"

@@ -1,15 +1,15 @@
 package puzzles
 
 import (
-	// "advent-of-code-2025/puzzles/day1"
-	// "advent-of-code-2025/puzzles/day2"
-	// "advent-of-code-2025/puzzles/day3"
-	// "advent-of-code-2025/puzzles/day4"
-	// "advent-of-code-2025/puzzles/day5"
-	// "advent-of-code-2025/puzzles/day6"
-	// "advent-of-code-2025/puzzles/day7"
-	// "advent-of-code-2025/puzzles/day8"
-	"advent-of-code-2025/puzzles/day9"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day1"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day2"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day3"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day4"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day5"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day6"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day7"
+	// "github.com/JappeHallunken/advent-of-code/2025/puzzles/day8"
+	"github.com/JappeHallunken/advent-of-code/2025/puzzles/day9"
 	"fmt"
 )
 

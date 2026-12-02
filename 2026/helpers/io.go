@@ -3,29 +3,33 @@ package helpers
 
 import (
 	"bufio"
-	"fmt"
 	"os"
+	"strings"
 )
 
-func ReadFileToString(path string) ([]string, error) {
-	readFile, err := os.Open(path)
-	var s []string
+func ReadStringToSlice(s string) []string {
+	return strings.Fields(s)
+}
 
+func ReadFileToString(path string) (string, error) {
+	readFile, err := os.Open(path)
 	if err != nil {
-		fmt.Println(err)
-		return nil, err
+		return "", err
 	}
 	defer readFile.Close()
+
 	fileScanner := bufio.NewScanner(readFile)
 
-	fileScanner.Split(bufio.ScanLines)
+	var result strings.Builder
 
 	for fileScanner.Scan() {
-		s = append(s, fileScanner.Text())
+		result.WriteString(fileScanner.Text())
+		result.WriteByte('\n')
 	}
-	if fileScanner.Err() != nil {
-		fmt.Println(fileScanner.Err())
-		return nil, fileScanner.Err()
+
+	if err := fileScanner.Err(); err != nil {
+		return "", err
 	}
-	return s, nil
+
+	return result.String(), nil
 }

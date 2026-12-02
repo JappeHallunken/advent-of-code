@@ -2,7 +2,6 @@ package helpers
 
 import "strconv"
 
-
 func ConvertStringSliceToIntSlice(s []string) ([]int, error) {
 	var intSlice []int
 	for _, str := range s {

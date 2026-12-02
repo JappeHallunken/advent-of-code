@@ -18,8 +18,9 @@ func Run(day int) error {
 	if err != nil {
 		return err
 	}
+	slice := helpers.ReadStringToSlice(input)
 
-	numbers, err := helpers.ConvertStringSliceToIntSlice(input)
+	numbers, err := helpers.ConvertStringSliceToIntSlice(slice)
 	if err != nil {
 		return err
 	}

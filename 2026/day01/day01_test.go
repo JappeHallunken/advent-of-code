@@ -8,11 +8,12 @@ import (
 func TestPart1(t *testing.T) {
 	path := "./input_test"
 	testInput, err := helpers.ReadFileToString(path)
+	slice := helpers.ReadStringToSlice(testInput)
 	if err != nil {
 		t.Errorf("Error reading test input file: %v", err)
 	}
 
-	tNumbers, err := helpers.ConvertStringSliceToIntSlice(testInput)
+	tNumbers, err := helpers.ConvertStringSliceToIntSlice(slice)
 	if err != nil {
 		t.Errorf("Error converting test input to int slice: %v", err)
 	}

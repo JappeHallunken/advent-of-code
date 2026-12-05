@@ -2,7 +2,6 @@
 package day04
 
 import (
-	"advent-of-code-2026/helpers"
 	"fmt"
 	"strings"
 )
@@ -12,12 +11,7 @@ type Barcodes []Barcode
 
 const allowedColors = "rgbovy"
 
-func Run(day int) error {
-	path := fmt.Sprintf("./day%02d/input", day)
-	input, err := helpers.ReadFileToString(path)
-	if err != nil {
-		return err
-	}
+func Solve(input string) error {
 	// fmt.Println("Input:", input)
 	part1Result, err := part1(input)
 	if err != nil {

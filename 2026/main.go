@@ -9,13 +9,16 @@ import (
 	"advent-of-code-2026/day02"
 	"advent-of-code-2026/day03"
 	"advent-of-code-2026/day04"
+	"advent-of-code-2026/day05"
+	"advent-of-code-2026/runner"
 )
 
-var days = map[int]func(int) error{
-	1: day01.Run,
-	2: day02.Run,
-	3: day03.Run,
-	4: day04.Run,
+var days = map[int]func(string) error{
+	1: day01.Solve,
+	2: day02.Solve,
+	3: day03.Solve,
+	4: day04.Solve,
+	5: day05.Solve,
 }
 
 func main() {
@@ -30,13 +33,13 @@ func main() {
 		os.Exit(2)
 	}
 
-	run, ok := days[n]
+	solve, ok := days[n]
 	if !ok {
 		fmt.Fprintf(os.Stderr, "day %d not implemented\n", n)
 		os.Exit(1)
 	}
 
-	if err := run(n); err != nil {
+	if err := runner.Run(n, solve); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

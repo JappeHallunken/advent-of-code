@@ -12,12 +12,7 @@ type Entry struct {
 	Count int
 }
 
-func Run(day int) error {
-	path := fmt.Sprintf("./day%02d/input", day)
-	input, err := helpers.ReadFileToString(path)
-	if err != nil {
-		return err
-	}
+func Solve(input string) error {
 	slice := helpers.ReadStringToSlice(input)
 
 	numbers, err := helpers.ConvertStringSliceToIntSlice(slice)

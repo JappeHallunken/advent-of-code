@@ -2,21 +2,13 @@
 package day03
 
 import (
-	"advent-of-code-2026/helpers"
 	"fmt"
 	"strings"
 )
 
 type Forest [][]bool
 
-func Run(day int) error {
-	path := fmt.Sprintf("./day%02d/input", day)
-	input, err := helpers.ReadFileToString(path)
-
-	if err != nil {
-		return err
-	}
-
+func Solve(input string) error {
 	forest, err := mapForest(input)
 	if err != nil {
 		return err

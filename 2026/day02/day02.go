@@ -2,7 +2,6 @@
 package day02
 
 import (
-	"advent-of-code-2026/helpers"
 	"fmt"
 	"strings"
 )
@@ -17,12 +16,7 @@ var waypointIndex = map[rune]int{
 }
 var pattern = "roygbv"
 
-func Run(day int) error {
-	path := fmt.Sprintf("./day%02d/input", day)
-	input, err := helpers.ReadFileToString(path)
-	if err != nil {
-		return err
-	}
+func Solve(input string) error {
 	input = strings.TrimSpace(input)
 	result1, err := part1(input)
 	if err != nil {

@@ -1,4 +1,4 @@
 get-input.sh
 .env
 new-day.sh
-**/input/
+**/input

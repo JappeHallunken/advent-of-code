@@ -1,20 +1,27 @@
 package day05
 
-import (
-	"strings"
-	"testing"
-)
+import "testing"
 
-var testInput = strings.Split(``, "\n")
+const testString = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 
-func TestPart1(t *testing.T) {
-	if got, want := part1(testInput), 0; got != want {
-		t.Errorf("got %d, want %d", got, want)
-	}
-}
+func TestDay5(t *testing.T) {
+	t.Run("Part 1", func(t *testing.T) {
 
-func TestPart2(t *testing.T) {
-	if got, want := part2(testInput), 0; got != want {
-		t.Errorf("got %d, want %d", got, want)
-	}
+		buttons, err := getButtons(testString)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		seqs, err := buttons.bruteForce()
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := sumDistinctResults(seqs)
+
+		want := 4268
+
+		if got != want {
+			t.Errorf("got %d, want %d", got, want)
+		}
+	})
 }

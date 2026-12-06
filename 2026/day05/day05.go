@@ -45,9 +45,25 @@ func Solve(input string) error {
 		return err
 	}
 
-	combs, err := buttons.bruteForce()
+	resultPart1, err := part1(buttons)
 	if err != nil {
 		return err
+	}
+	fmt.Println("Part 1 result:", resultPart1)
+
+	resultPart2, err := part2(buttons)
+	if err != nil {
+		return err
+	}
+	fmt.Println("Part 2 result:", resultPart2)
+
+	return nil
+}
+
+func part1(bts buttons) (int, error) {
+	combs, err := bts.bruteForce()
+	if err != nil {
+		return -1, err
 	}
 
 	numbers := make([]int, 0, len(combs))
@@ -60,19 +76,48 @@ func Solve(input string) error {
 	// 	for _, sequence := range combs[number] {
 	// 		fmt.Printf("%d: %s\n", number, formatButtons(sequence))
 	// 	}
-	// }
-	resultPart1 := sumDistinctResults(combs)
-	fmt.Println("Part 1 result:", resultPart1)
+	//
+	return combs.sumDistinctResults(), nil
 
-	return nil
 }
 
-func sumDistinctResults(combs combinations) int {
+func (c combinations) sumDistinctResults() int {
 	sum := 0
-	for number := range combs {
+	for number := range c {
 		sum += number
 	}
 	return sum
+}
+
+func part2(bts buttons) (int, error) {
+	seen := make([]bool, 10000)
+	queue := []int{0}
+	seen[0] = true
+
+	for index := 0; index < len(queue); index++ {
+		current := queue[index]
+
+		for _, btn := range bts {
+			next, err := applyButton(current, btn, 9999)
+			if err != nil {
+				return 0, err
+			}
+
+			if !seen[next] {
+				seen[next] = true
+				queue = append(queue, next)
+			}
+		}
+	}
+
+	sum := 0
+	for number, reachable := range seen {
+		if reachable {
+			sum += number
+		}
+	}
+
+	return sum, nil
 }
 
 func getButtonType(input string) (buttonType, bool) {
@@ -149,57 +194,69 @@ func (bts buttons) processSequence() (int, error) {
 	result := 0
 
 	for _, btn := range bts {
-		switch btn.kind {
-		case buttonDigit:
-			if result == 0 {
-				result = btn.value1
-			} else {
-				result = result*10 + btn.value1
-			}
+		var err error
+		result, err = applyButton(result, btn, 0)
+		if err != nil {
+			return 0, err
+		}
+	}
 
-		case buttonMultiply:
-			result *= btn.value1
+	return result, nil
+}
 
-		case buttonDivide:
-			result /= btn.value1
+func applyButton(value int, btn button, maxValue int) (int, error) {
+	result := value
 
-		case buttonRange:
-			strRes := strconv.Itoa(result)
-			strRes = strings.ReplaceAll(
-				strRes,
-				strconv.Itoa(btn.value1),
-				strconv.Itoa(btn.value2),
-			)
+	switch btn.kind {
+	case buttonDigit:
+		if result == 0 {
+			result = btn.value1
+		} else {
+			result = result*10 + btn.value1
+		}
 
+	case buttonMultiply:
+		result *= btn.value1
+
+	case buttonDivide:
+		result /= btn.value1
+
+	case buttonRange:
+		text := strconv.Itoa(result)
+		text = strings.ReplaceAll(
+			text,
+			strconv.Itoa(btn.value1),
+			strconv.Itoa(btn.value2),
+		)
+
+		var err error
+		result, err = strconv.Atoi(text)
+		if err != nil {
+			return 0, fmt.Errorf("processing range: %w", err)
+		}
+
+	case buttonOctave:
+		var err error
+		result, err = strconv.Atoi(strconv.FormatInt(int64(result), 8))
+		if err != nil {
+			return 0, fmt.Errorf("converting octal result: %w", err)
+		}
+
+	case buttonBackspace:
+		text := strconv.Itoa(result)
+		if len(text) <= 1 {
+			result = 0
+		} else {
 			var err error
-			result, err = strconv.Atoi(strRes)
-			if err != nil {
-				return 0, fmt.Errorf("processing range: %w", err)
-			}
-
-		case buttonOctave:
-			octal := strconv.FormatInt(int64(result), 8)
-
-			var err error
-			result, err = strconv.Atoi(octal)
-			if err != nil {
-				return 0, fmt.Errorf("converting octal result: %w", err)
-			}
-
-		case buttonBackspace:
-			strRes := strconv.Itoa(result)
-
-			if len(strRes) <= 1 {
-				result = 0
-				continue
-			}
-
-			var err error
-			result, err = strconv.Atoi(strRes[:len(strRes)-1])
+			result, err = strconv.Atoi(text[:len(text)-1])
 			if err != nil {
 				return 0, fmt.Errorf("processing backspace: %w", err)
 			}
 		}
+	}
+
+	if maxValue > 0 && result > maxValue {
+		return value, nil
 	}
 
 	return result, nil

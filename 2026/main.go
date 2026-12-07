@@ -10,6 +10,7 @@ import (
 	"advent-of-code-2026/day03"
 	"advent-of-code-2026/day04"
 	"advent-of-code-2026/day05"
+	"advent-of-code-2026/day06"
 	"advent-of-code-2026/runner"
 )
 
@@ -19,6 +20,7 @@ var days = map[int]func(string) error{
 	3: day03.Solve,
 	4: day04.Solve,
 	5: day05.Solve,
+	6: day06.Solve,
 }
 
 func main() {

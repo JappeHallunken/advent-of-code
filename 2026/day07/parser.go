@@ -27,8 +27,8 @@ func parseInstructions(input string) Instructions {
 			instructions = append(instructions, PositionInstruction{
 				Name: name,
 				Coordinate: Coordinate{
-					X: atoi(x),
-					Y: atoi(y),
+					X: Atoi(x),
+					Y: Atoi(y),
 				},
 			})
 		case offsetPattern.MatchString(line):
@@ -40,8 +40,8 @@ func parseInstructions(input string) Instructions {
 			instructions = append(instructions, OffsetInstruction{
 				Name: name,
 				Offset: Coordinate{
-					X: atoi(x),
-					Y: atoi(y),
+					X: Atoi(x),
+					Y: Atoi(y),
 				},
 				From: from,
 			})

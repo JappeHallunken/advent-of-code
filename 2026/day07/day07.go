@@ -7,7 +7,7 @@ import (
 	"strconv"
 )
 
-func atoi(s string) int {
+func Atoi(s string) int {
 	n, _ := strconv.Atoi(s)
 	return n
 }
